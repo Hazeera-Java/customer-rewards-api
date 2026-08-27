@@ -1,65 +1,110 @@
 # Customer Rewards API
 
-## Overview
+A Spring Boot REST API that calculates customer reward points based on purchase transactions over a three-month period.
 
-Customer Rewards API is a Spring Boot REST API that calculates reward points earned by customers based on their purchase transactions.
+## Problem Statement
 
-The application calculates:
+A retailer offers a rewards program to its customers based on transaction amounts:
 
-- Reward points per transaction
-- Reward points per customer per month
-- Total reward points per customer
+- **2 points** for every dollar spent **over $100**
+- **1 point** for every dollar spent **between $50 and $100**
 
-## Reward Calculation Rules
+### Example
 
-The reward points are calculated according to the following rules:
+For a transaction of **$120**:
 
-- Purchases of $50 or less earn 0 points.
-- Purchases above $50 and up to $100 earn 1 point for every dollar above $50.
-- Purchases above $100 earn:
-  - 1 point for every dollar between $50 and $100
-  - 2 points for every dollar above $100
+- Amount between $50 and $100 = $50 → 50 points
+- Amount above $100 = $20 → 40 points
 
-For example:
+**Total Reward Points = 90**
 
-$120 purchase:
+---
 
-- First $50 = 0 points
-- Next $50 = 50 points
-- Remaining $20 = 40 points
+## Solution Overview
 
-Total = 90 points.
+This application:
+
+- Stores customer transactions in an H2 database
+- Calculates reward points for each transaction
+- Aggregates reward points per customer per month and total rewards
+- Exposes REST APIs for retrieving rewards summaries
 
 ## Technology Stack
 
 - Java 25
 - Spring Boot 4.1.1
-- Spring Web MVC
 - Spring Data JPA
-- H2 Database
+- Spring Validation
+- H2 In-Memory Database
 - Maven
-- JUnit 5
-- Mockito
-- MockMvc
+- REST API
 
-## Project Structure
+## Reward Calculation Logic
 
 ```text
-src/main/java/com/example/rewards
-├── controller
-│   └── RewardController.java
-├── dto
-│   ├── CustomerRewardsResponse.java
-│   └── MonthlyReward.java
-├── entity
-│   ├── Customer.java
-│   └── Transaction.java
-├── exception
-│   ├── GlobalExceptionHandler.java
-│   └── ResourceNotFoundException.java
-├── repository
-│   ├── CustomerRepository.java
-│   └── TransactionRepository.java
-└── service
-    ├── RewardService.java
-    └── RewardServiceImpl.java
+If Transaction Amount <= 50:
+    0 points
+
+If Transaction Amount > 50 and <= 100:
+    (Amount - 50) points
+
+If Transaction Amount > 100:
+    50 points + 2 × (Amount - 100)
+```
+
+## API Endpoints
+
+### Get Rewards Summary for All Customers
+
+```http
+GET /api/rewards
+```
+
+### Get Rewards for a Specific Customer
+
+```http
+GET /api/rewards/{customerId}
+```
+
+## Running the Application
+
+### Build
+
+```bash
+mvn clean install
+```
+
+### Run
+
+```bash
+mvn spring-boot:run
+```
+
+Application URL:
+
+```text
+http://localhost:8080
+```
+
+## H2 Console
+
+```text
+http://localhost:8080/h2-console
+```
+
+JDBC URL:
+
+```text
+jdbc:h2:mem:rewardsdb
+```
+## GitHub Repository
+
+```text
+https://github.com/<your-github-username>/customer-rewards-api
+```
+
+## Author
+
+**Shaike Hazeera**
+
+Senior Consultant
