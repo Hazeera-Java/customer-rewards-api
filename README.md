@@ -100,7 +100,7 @@ jdbc:h2:mem:rewardsdb
 ## GitHub Repository
 
 ```text
-https://github.com/<your-github-username>/customer-rewards-api
+https://github.com/Hazeera-Java/customer-rewards-api
 ```
 
 ## Author
